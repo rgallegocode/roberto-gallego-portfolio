@@ -71,7 +71,7 @@ test.describe('desktop', () => {
 
   test('gallery thumbnails switch the main screenshot', async ({ page }) => {
     await openIn(page, 'en')
-    const galleries = page.locator('.project-gallery')
+    const galleries = page.locator('#projects .project-gallery')
     expect(await galleries.count()).toBe(projects.en.slice(0, homeProjectCount).filter((project) => project.images.length > 0).length)
 
     for (let g = 0; g < await galleries.count(); g++) {

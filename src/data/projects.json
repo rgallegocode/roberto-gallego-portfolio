@@ -3,6 +3,7 @@
     {
       "name": "jMetalPy: three bug fixes",
       "suit": "spades",
+      "kind": "open_source",
       "eyebrow": "Open source · Merged",
       "description": "Three bug fixes for jMetalPy, a Python framework for multi-objective optimization with metaheuristics (600+ GitHub stars). The maintainer accepted two as they were and measured my first version of the third at 172.8 s on a test that took 1.55 s on main; I redesigned it with NumPy until the test ran as fast as on main, and the PR was merged.",
       "detail": "10 commits, 6 files, +235/−13, regression tests for each fix; CI green on Python 3.11 and 3.12.",
@@ -191,6 +192,7 @@
     {
       "name": "Cava Agent",
       "suit": "clubs",
+      "kind": "project",
       "eyebrow": "AI agent · Live demo",
       "description": "An autonomous financial-analyst agent that decides which tools to call and answers with real market data, in a chat or as a daily Telegram bulletin.",
       "detail": "Rebuilt a fixed LLM pipeline as a smolagents ReAct agent with custom tools (Yahoo Finance, SMA50/SMA200 trend, news, weather) and a swappable LLM (Groq, Gemini). CI with pytest and ruff on three Python versions auto-deploys the demo to Hugging Face.",
@@ -221,6 +223,7 @@
     {
       "name": "Intelligent Game Validation",
       "suit": "spades",
+      "kind": "project",
       "eyebrow": "Hackathon UMA 2026 · 4th place",
       "description": "Validates third-party casino games the way a player sees them, with no access to the game's DOM.",
       "detail": "Frame diffing, template matching and local OCR, cross-checked against the provider's network traffic. Betsson challenge, team of four.",
@@ -250,6 +253,7 @@
     {
       "name": "Canton Daml IOBuilders UMA",
       "suit": "diamonds",
+      "kind": "project",
       "eyebrow": "Distributed systems",
       "description": "A local tokenised bond platform running across a Dockerised Canton network.",
       "detail": "Team of three. My part: the Go Ledger API integration over gRPC, DvP allocations, a real-time ledger listener and OpenTelemetry observability.",
@@ -266,6 +270,7 @@
     {
       "name": "Bancosol Campaigns",
       "suit": "hearts",
+      "kind": "project",
       "eyebrow": "Team web application",
       "description": "A food-collection campaign platform with a role-aware Captain module.",
       "detail": "Layered Spring MVC architecture with authenticated-user filtering, JWT access control and MariaDB persistence.",
@@ -284,6 +289,7 @@
     {
       "name": "jMetalPy: tres correcciones",
       "suit": "spades",
+      "kind": "open_source",
       "eyebrow": "Open source · Mergeada",
       "description": "Tres correcciones de bugs en jMetalPy, un framework de Python para optimización multiobjetivo con metaheurísticas (600+ estrellas en GitHub). El maintainer aceptó dos tal cual y midió mi primera versión de la tercera en 172,8 s en un test que en main tardaba 1,55 s; la rediseñé con NumPy hasta que el test tardó lo mismo que en main, y la PR se mergeó.",
       "detail": "10 commits, 6 archivos, +235/−13 y tests de regresión para cada corrección; CI en verde en Python 3.11 y 3.12.",
@@ -472,6 +478,7 @@
     {
       "name": "Cava Agent",
       "suit": "clubs",
+      "kind": "project",
       "eyebrow": "Agente de IA · Demo en directo",
       "description": "Agente autónomo de análisis financiero que decide qué herramientas usar y responde con datos reales de mercado, en un chat o como boletín diario en Telegram.",
       "detail": "Rehíce un pipeline fijo con LLM como agente ReAct de smolagents con herramientas propias (Yahoo Finance, tendencia SMA50/SMA200, noticias, tiempo) y LLM intercambiable (Groq, Gemini). CI con pytest y ruff en tres versiones de Python que despliega la demo en Hugging Face.",
@@ -502,6 +509,7 @@
     {
       "name": "Validación Inteligente de Juegos",
       "suit": "spades",
+      "kind": "project",
       "eyebrow": "Hackathon UMA 2026 · 4º puesto",
       "description": "Valida juegos de casino de terceros tal y como los ve el jugador, sin acceso al DOM del juego.",
       "detail": "Diferencia de fotogramas, búsqueda por plantilla y OCR local, contrastados con el tráfico de red del proveedor. Reto de Betsson, equipo de cuatro.",
@@ -531,6 +539,7 @@
     {
       "name": "Canton Daml IOBuilders UMA",
       "suit": "diamonds",
+      "kind": "project",
       "eyebrow": "Sistemas distribuidos",
       "description": "Plataforma local de bonos tokenizados sobre una red Canton dockerizada.",
       "detail": "Equipo de tres. Mi parte: la integración en Go con la Ledger API por gRPC, las asignaciones DvP, un listener del ledger en tiempo real y la observabilidad con OpenTelemetry.",
@@ -547,6 +556,7 @@
     {
       "name": "Bancosol Campañas",
       "suit": "hearts",
+      "kind": "project",
       "eyebrow": "Aplicación web en equipo",
       "description": "Plataforma de campañas de recogida de alimentos con un módulo específico para capitanes.",
       "detail": "Arquitectura Spring MVC por capas, filtrado por usuario autenticado, control JWT y persistencia MariaDB.",

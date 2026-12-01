@@ -8,7 +8,7 @@ test.describe('without JavaScript', () => {
   test('the page shows its content', async ({ page }) => {
     await page.goto('./')
     await expect(page.locator('h1')).toHaveText(copy.en.title.replace(/\n/g, ''))
-    await expect(page.locator('.project-card h3')).toHaveText(projects.en.slice(0, homeProjectCount).map((project) => project.name))
+    await expect(page.locator('#projects .project-card h3')).toHaveText(projects.en.slice(0, homeProjectCount).map((project) => project.name))
     await expect(page.locator('.skill-card')).toHaveCount(skills.en.length)
     await expect(page.locator('.journey-section .timeline-card')).toHaveCount(timeline.en.length)
     for (const card of await page.locator('[data-reveal]').all()) await expect(card).toBeVisible()

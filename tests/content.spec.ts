@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { credentials, homeProjectCount, languages, loadAllImages, openDeck, openIn, projects, skills, timeline } from './helpers'
+import { contributions, credentials, homeProjectCount, languages, loadAllImages, openDeck, openIn, projects, skills, timeline } from './helpers'
 
 for (const language of languages) {
   test.describe(language, () => {
@@ -8,13 +8,28 @@ for (const language of languages) {
 
     test('deals the most important projects, in order', async ({ page }) => {
       const best = projects[language].slice(0, homeProjectCount)
-      await expect(page.locator('.project-card h3')).toHaveText(best.map((project) => project.name))
+      await expect(page.locator('#projects .project-card h3')).toHaveText(best.map((project) => project.name))
       for (const project of best) {
-        const card = page.locator('.project-card').filter({ has: page.getByRole('heading', { name: project.name, exact: true }) })
+        const card = page.locator('#projects .project-card').filter({ has: page.getByRole('heading', { name: project.name, exact: true }) })
         await expect(card.locator('.project-description')).toHaveText(project.description)
         await expect(card.locator('.stack li')).toHaveText(project.stack)
         await expect(card.locator('a.project-link')).toHaveAttribute('href', project.href)
       }
+    })
+
+    test('open source contributions get their own section, apart from the projects', async ({ page }) => {
+      const section = page.locator('#open-source')
+      if (contributions[language].length === 0) {
+        await expect(section).toHaveCount(0)
+        return
+      }
+      await expect(section.locator('.project-card h3')).toHaveText(contributions[language].map((project) => project.name))
+      for (const project of contributions[language]) {
+        const card = section.locator('.project-card').filter({ has: page.getByRole('heading', { name: project.name, exact: true }) })
+        await expect(card.locator('.project-description')).toHaveText(project.description)
+        await expect(card.locator('a.project-link')).toHaveAttribute('href', project.href)
+      }
+      await expect(page.locator('#main-nav a[href="#open-source"]')).toHaveCount(1)
     })
 
     test('the deck shows every project with its text, stack and link', async ({ page }) => {

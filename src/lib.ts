@@ -20,6 +20,8 @@ export type CaseBlock = {
 export type Project = {
   name: string
   suit: Suit
+  /** open_source = a contribution to someone else's repo: it gets its own section, apart from the projects */
+  kind: 'project' | 'open_source'
   eyebrow: string
   description: string
   detail: string

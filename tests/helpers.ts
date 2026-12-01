@@ -8,12 +8,18 @@ export type Language = (typeof languages)[number]
 const readData = (name: string) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'))
 
 type CaseBlock = { h?: string; h3?: string; p?: string; ul?: string[]; table?: { head?: string[]; rows: string[][]; caption?: string } }
-type Project = { name: string; description: string; stack: string[]; href: string; images: { src: string; alt: string }[]; caseStudy: CaseBlock[] | null }
+type Project = { name: string; kind: 'project' | 'open_source'; description: string; stack: string[]; href: string; images: { src: string; alt: string }[]; caseStudy: CaseBlock[] | null }
 
 export const homeProjectCount = 3
 
 export const copy: Record<Language, { title: string; nav: string[] }> = readData('copy')
-export const projects: Record<Language, Project[]> = readData('projects')
+const allProjects: Record<Language, Project[]> = readData('projects')
+const ofKind = (kind: Project['kind']) => Object.fromEntries(languages.map((language) =>
+  [language, allProjects[language].filter((project) => project.kind === kind)])) as Record<Language, Project[]>
+/** Own projects: the home hand and the deck. */
+export const projects = ofKind('project')
+/** Contributions to other people's repos: their own section, never in the deck. */
+export const contributions = ofKind('open_source')
 export const skills: Record<Language, { title: string }[]> = readData('skills')
 export const timeline: Record<Language, { title: string }[]> = readData('timeline')
 export const techDemand: string[] = readData('demand')

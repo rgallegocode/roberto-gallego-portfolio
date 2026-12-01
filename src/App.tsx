@@ -21,14 +21,22 @@ function App({ initial }: { initial?: Language }) {
   const t = copy[language]
   const ui = uiStrings[language]
   const cred = credentials[language]
-  const allProjects = projects[language]
+  const allProjects = projects[language].filter((project) => project.kind === 'project')
+  const contributions = projects[language].filter((project) => project.kind === 'open_source')
   const hasCredentials = cred.certifications.length + cred.achievements.length > 0
+  const hasContributions = contributions.length > 0
 
-  const sectionIds = hasCredentials
-    ? ['about', 'projects', 'skills', 'journey', 'credentials', 'contact']
-    : ['about', 'projects', 'skills', 'journey', 'contact']
-  const navLabels = hasCredentials ? [...t.nav.slice(0, 4), t.navCredentials, t.nav[4]] : t.nav
-  const navItems: NavItem[] = sectionIds.map((id, index) => ({ id, label: navLabels[index] }))
+  const navEntries: [string, string][] = [
+    ['about', t.nav[0]],
+    ['projects', t.nav[1]],
+    ...(hasContributions ? [['open-source', t.navOpenSource] as [string, string]] : []),
+    ['skills', t.nav[2]],
+    ['journey', t.nav[3]],
+    ...(hasCredentials ? [['credentials', t.navCredentials] as [string, string]] : []),
+    ['contact', t.nav[4]],
+  ]
+  const sectionIds = navEntries.map(([id]) => id)
+  const navItems: NavItem[] = navEntries.map(([id, label]) => ({ id, label }))
   const label = (id: string, raw: string) => numberedLabel(raw, sectionIds.indexOf(id) + 1)
   const activeId = useActiveSection(sectionIds)
 
@@ -39,7 +47,7 @@ function App({ initial }: { initial?: Language }) {
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.intro)
   }, [language, t])
 
-  useReveal(`${language}-${hasCredentials}`)
+  useReveal(`${language}-${hasCredentials}-${hasContributions}`)
 
   // the HTML arrives prerendered: this marks the moment React has taken over and the controls respond
   useEffect(() => { document.documentElement.dataset.app = 'ready' }, [])
@@ -128,6 +136,15 @@ function App({ initial }: { initial?: Language }) {
             )}
           </div>
         </section>
+
+        {hasContributions && (
+          <section className="section open-source-section" id="open-source" aria-labelledby="open-source-title">
+            <div className="section-heading"><p className="section-label">{label('open-source', t.openSourceLabel)}</p><h2 id="open-source-title">{t.openSourceTitle}</h2></div>
+            <div className="table-felt">
+              <div className={`project-grid${contributions.length === 1 ? ' project-grid-single' : ''}`}>{contributions.map((project, index) => <ProjectCard key={project.href} project={project} index={index} label={t.viewGithub} labels={ui} />)}</div>
+            </div>
+          </section>
+        )}
 
         <section className="section skills-section" id="skills" aria-labelledby="skills-title">
           <div className="section-heading"><p className="section-label">{label('skills', t.skillsLabel)}</p><h2 id="skills-title">{t.skillsTitle}</h2></div>
