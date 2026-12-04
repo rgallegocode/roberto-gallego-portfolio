@@ -283,6 +283,20 @@
       "href": "https://github.com/rgallegocode/Bancosol",
       "images": [],
       "caseStudy": null
+    },
+    {
+      "name": "OpenTelemetry Go: 2 merged PRs",
+      "suit": "spades",
+      "kind": "open_source",
+      "eyebrow": "Open source · Merged",
+      "description": "Two merged PRs to OpenTelemetry Go (CNCF), the official OpenTelemetry SDK for Go.",
+      "detail": "#9539 fixes a timezone-dependent test failure I reported (#9538); #9537 adds the ExampleMerge doc example.",
+      "stack": [
+        "Go"
+      ],
+      "href": "https://github.com/open-telemetry/opentelemetry-go/pulls?q=is%3Apr+author%3Argallegocode+is%3Amerged",
+      "images": [],
+      "caseStudy": null
     }
   ],
   "es": [
@@ -567,6 +581,20 @@
         "JWT"
       ],
       "href": "https://github.com/rgallegocode/Bancosol",
+      "images": [],
+      "caseStudy": null
+    },
+    {
+      "name": "OpenTelemetry Go: 2 PRs mergeadas",
+      "suit": "spades",
+      "kind": "open_source",
+      "eyebrow": "Open source · Mergeadas",
+      "description": "Dos PRs mergeadas en OpenTelemetry Go (CNCF), el SDK oficial de OpenTelemetry para Go.",
+      "detail": "#9539 corrige un test que fallaba según la zona horaria, que reporté yo (#9538); #9537 añade el ejemplo ExampleMerge.",
+      "stack": [
+        "Go"
+      ],
+      "href": "https://github.com/open-telemetry/opentelemetry-go/pulls?q=is%3Apr+author%3Argallegocode+is%3Amerged",
       "images": [],
       "caseStudy": null
     }
