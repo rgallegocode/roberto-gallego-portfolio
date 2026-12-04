@@ -16,5 +16,11 @@
   "Canton",
   "Daml",
   "OCR",
-  "smolagents"
+  "smolagents",
+  "Cloudflare Workers",
+  "Google Sheets API",
+  "IndexedDB",
+  "OAuth 2.0",
+  "React",
+  "Vitest"
 ]

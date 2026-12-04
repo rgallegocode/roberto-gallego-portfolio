@@ -221,6 +221,41 @@
       "caseStudy": null
     },
     {
+      "name": "Ducado",
+      "suit": "diamonds",
+      "kind": "project",
+      "eyebrow": "Offline-first PWA · Live demo",
+      "description": "Offline-first personal finance PWA (expenses, budgets, recurring charges, savings goal, index-fund investments with a 30-year projection) that syncs to the user's own Google Sheet. No backend, no database, €0 of infrastructure.",
+      "detail": "Serverless multi-device sync engine: IndexedDB as local source of truth with an outbox, client-side UUIDs, last-write-wins, tombstones and deterministic ids for recurring charges, all pure functions with a multi-device simulation test. OAuth with the minimal drive.file scope; 220 unit and UI tests plus Playwright layout tests; protected main with required CI and auto-deploy to GitHub Pages.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "IndexedDB",
+        "Google Sheets API",
+        "OAuth 2.0",
+        "Cloudflare Workers",
+        "Vitest",
+        "Playwright",
+        "GitHub Actions"
+      ],
+      "href": "https://github.com/rgallegocode/app_finanzas",
+      "images": [
+        {
+          "src": "projects/ducado/hero.webp",
+          "alt": "Ducado on five phones, light and dark themes, showing home, new expense, categories and investment projection"
+        },
+        {
+          "src": "projects/ducado/light-home.webp",
+          "alt": "Home screen in demo mode with money spent this month, daily allowance and spending by category"
+        },
+        {
+          "src": "projects/ducado/light-projection.webp",
+          "alt": "Investments screen with a 30-year projection chart from monthly contribution and annual return"
+        }
+      ],
+      "caseStudy": null
+    },
+    {
       "name": "Intelligent Game Validation",
       "suit": "spades",
       "kind": "project",
@@ -285,7 +320,7 @@
       "caseStudy": null
     },
     {
-      "name": "OpenTelemetry Go: 2 merged PRs",
+      "name": "OpenTelemetry Go SDK (upstream): 2 merged PRs",
       "suit": "spades",
       "kind": "open_source",
       "eyebrow": "Open source · Merged",
@@ -521,6 +556,41 @@
       "caseStudy": null
     },
     {
+      "name": "Ducado",
+      "suit": "diamonds",
+      "kind": "project",
+      "eyebrow": "PWA offline-first · Demo en directo",
+      "description": "PWA de finanzas personales offline-first (gastos, presupuestos, recurrentes, objetivo de ahorro e inversiones en fondos indexados con proyección a 30 años) que sincroniza con una hoja de Google Sheets del propio usuario. Sin backend, sin base de datos, 0 € de infraestructura.",
+      "detail": "Motor de sincronización entre dispositivos sin servidor: IndexedDB como fuente de verdad local con cola outbox, UUIDs en cliente, last-write-wins, tombstones e ids deterministas para los recurrentes, todo en funciones puras con un test que simula varios dispositivos. OAuth con el scope mínimo drive.file; 220 tests unitarios y de UI más tests de maquetación con Playwright; main protegida con CI obligatoria y despliegue automático en GitHub Pages.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "IndexedDB",
+        "Google Sheets API",
+        "OAuth 2.0",
+        "Cloudflare Workers",
+        "Vitest",
+        "Playwright",
+        "GitHub Actions"
+      ],
+      "href": "https://github.com/rgallegocode/app_finanzas",
+      "images": [
+        {
+          "src": "projects/ducado/hero.webp",
+          "alt": "Ducado en cinco móviles, en tema claro y oscuro, con inicio, nuevo gasto, categorías y proyección de inversiones"
+        },
+        {
+          "src": "projects/ducado/light-home.webp",
+          "alt": "Pantalla de inicio en modo demo con lo gastado en el mes, lo que se puede gastar hoy y el gasto por categoría"
+        },
+        {
+          "src": "projects/ducado/light-projection.webp",
+          "alt": "Pantalla de inversiones con la proyección a 30 años según la aportación mensual y la rentabilidad anual"
+        }
+      ],
+      "caseStudy": null
+    },
+    {
       "name": "Validación Inteligente de Juegos",
       "suit": "spades",
       "kind": "project",
@@ -585,11 +655,11 @@
       "caseStudy": null
     },
     {
-      "name": "OpenTelemetry Go: 2 PRs mergeadas",
+      "name": "OpenTelemetry Go SDK (upstream): 2 PRs aceptadas",
       "suit": "spades",
       "kind": "open_source",
-      "eyebrow": "Open source · Mergeadas",
-      "description": "Dos PRs mergeadas en OpenTelemetry Go (CNCF), el SDK oficial de OpenTelemetry para Go.",
+      "eyebrow": "Open source · Aceptadas",
+      "description": "Dos PRs aceptadas en OpenTelemetry Go (CNCF), el SDK oficial de OpenTelemetry para Go.",
       "detail": "#9539 corrige un test que fallaba según la zona horaria, que reporté yo (#9538); #9537 añade el ejemplo ExampleMerge.",
       "stack": [
         "Go"
