@@ -320,11 +320,11 @@
       "caseStudy": null
     },
     {
-      "name": "OpenTelemetry Go SDK (upstream): 2 merged PRs",
+      "name": "OpenTelemetry Go SDK (6,600+ stars): 2 merged PRs",
       "suit": "spades",
       "kind": "open_source",
       "eyebrow": "Open source · Merged",
-      "description": "Two merged PRs to OpenTelemetry Go (CNCF), the official OpenTelemetry SDK for Go.",
+      "description": "Two merged PRs to OpenTelemetry Go (CNCF), the official OpenTelemetry SDK for Go (6,600+ GitHub stars).",
       "detail": "#9539 fixes a timezone-dependent test failure I reported (#9538); #9537 adds the ExampleMerge doc example.",
       "stack": [
         "Go"
@@ -655,11 +655,11 @@
       "caseStudy": null
     },
     {
-      "name": "OpenTelemetry Go SDK (upstream): 2 PRs aceptadas",
+      "name": "OpenTelemetry Go SDK (6.600+ estrellas): 2 PRs aceptadas",
       "suit": "spades",
       "kind": "open_source",
       "eyebrow": "Open source · Aceptadas",
-      "description": "Dos PRs aceptadas en OpenTelemetry Go (CNCF), el SDK oficial de OpenTelemetry para Go.",
+      "description": "Dos PRs aceptadas en OpenTelemetry Go (CNCF), el SDK oficial de OpenTelemetry para Go (6.600+ estrellas en GitHub).",
       "detail": "#9539 corrige un test que fallaba según la zona horaria, que reporté yo (#9538); #9537 añade el ejemplo ExampleMerge.",
       "stack": [
         "Go"
