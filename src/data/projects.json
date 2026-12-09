@@ -224,8 +224,8 @@
       "name": "Ducado",
       "suit": "diamonds",
       "kind": "project",
-      "eyebrow": "Offline-first PWA · Live demo",
-      "description": "Offline-first personal finance PWA (expenses, budgets, recurring charges, savings goal, index-fund investments with a 30-year projection) that syncs to the user's own Google Sheet. No backend, no database, €0 of infrastructure.",
+      "eyebrow": "Offline-first PWA · In daily use",
+      "description": "Open-source personal finance PWA, in production and used daily by me and several friends. I built it because I could not find a budgeting app that was fully free (not freemium), private and easy to sync across devices. Expenses, budgets, recurring charges, savings goal and index-fund investments, synced to the user's own Google Sheet: no backend, no database, €0 of infrastructure.",
       "detail": "Serverless multi-device sync engine: IndexedDB as local source of truth with an outbox, client-side UUIDs, last-write-wins, tombstones and deterministic ids for recurring charges, all pure functions with a multi-device simulation test. OAuth with the minimal drive.file scope; 220 unit and UI tests plus Playwright layout tests; protected main with required CI and auto-deploy to GitHub Pages.",
       "stack": [
         "React",
@@ -559,8 +559,8 @@
       "name": "Ducado",
       "suit": "diamonds",
       "kind": "project",
-      "eyebrow": "PWA offline-first · Demo en directo",
-      "description": "PWA de finanzas personales offline-first (gastos, presupuestos, recurrentes, objetivo de ahorro e inversiones en fondos indexados con proyección a 30 años) que sincroniza con una hoja de Google Sheets del propio usuario. Sin backend, sin base de datos, 0 € de infraestructura.",
+      "eyebrow": "PWA offline-first · En uso diario",
+      "description": "PWA de finanzas personales open source, en producción y en uso diario por mí y varios amigos. La hice porque no encontraba ninguna app de presupuestos completamente gratis (no freemium), privada y fácil de sincronizar entre dispositivos. Gastos, presupuestos, recurrentes, objetivo de ahorro e inversiones en fondos indexados, sincronizados con una hoja de Google Sheets del propio usuario: sin backend, sin base de datos, 0 € de infraestructura.",
       "detail": "Motor de sincronización entre dispositivos sin servidor: IndexedDB como fuente de verdad local con cola outbox, UUIDs en cliente, last-write-wins, tombstones e ids deterministas para los recurrentes, todo en funciones puras con un test que simula varios dispositivos. OAuth con el scope mínimo drive.file; 220 tests unitarios y de UI más tests de maquetación con Playwright; main protegida con CI obligatoria y despliegue automático en GitHub Pages.",
       "stack": [
         "React",
