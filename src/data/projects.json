@@ -211,7 +211,7 @@
       "images": [
         {
           "src": "projects/urbanpulse/map-3d.jpg",
-          "alt": "Dark map of a Málaga neighbourhood with 3D buildings and urban assets such as bus stops and bins, using demo data"
+          "alt": "Map of a Málaga neighbourhood with 3D buildings and urban assets such as bus stops and bins, using demo data"
         },
         {
           "src": "projects/urbanpulse/audit.jpg",
@@ -673,7 +673,7 @@
       "images": [
         {
           "src": "projects/urbanpulse/map-3d.jpg",
-          "alt": "Mapa oscuro de un barrio de Málaga con edificios en 3D y activos urbanos como paradas y contenedores, con datos de demostración"
+          "alt": "Mapa de un barrio de Málaga con edificios en 3D y activos urbanos como paradas y contenedores, con datos de demostración"
         },
         {
           "src": "projects/urbanpulse/audit.jpg",
