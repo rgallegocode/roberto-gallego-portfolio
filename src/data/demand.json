@@ -19,8 +19,13 @@
   "smolagents",
   "Cloudflare Workers",
   "Google Sheets API",
+  "Grafana",
   "IndexedDB",
   "OAuth 2.0",
+  "PostGIS",
+  "Prometheus",
   "React",
+  "React Native",
+  "Testcontainers",
   "Vitest"
 ]

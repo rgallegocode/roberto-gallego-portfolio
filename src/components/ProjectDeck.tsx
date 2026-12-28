@@ -120,7 +120,7 @@ function DeckCard({ project, rank, githubLabel, labels }: { project: Project; ra
       <CaseStudyButton project={project} labels={labels} />
       <div className="project-bottom">
         <ul className="stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
-        <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${githubLabel}: ${project.name}`} title={githubLabel}><SocialIcon kind="github" /></a>
+        {project.href && <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${githubLabel}: ${project.name}`} title={githubLabel}><SocialIcon kind="github" /></a>}
       </div>
     </li>
   )

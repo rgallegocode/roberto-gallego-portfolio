@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { contributions, credentials, homeProjectCount, languages, loadAllImages, openDeck, openIn, projects, skills, timeline } from './helpers'
+import { contributions, credentials, expectLink, homeProjectCount, languages, loadAllImages, openDeck, openIn, projects, skills, timeline } from './helpers'
 
 for (const language of languages) {
   test.describe(language, () => {
@@ -13,7 +13,7 @@ for (const language of languages) {
         const card = page.locator('#projects .project-card').filter({ has: page.getByRole('heading', { name: project.name, exact: true }) })
         await expect(card.locator('.project-description')).toHaveText(project.description)
         await expect(card.locator('.stack li')).toHaveText(project.stack)
-        await expect(card.locator('a.project-link')).toHaveAttribute('href', project.href)
+        await expectLink(card.locator('a.project-link'), project.href)
       }
     })
 
@@ -27,7 +27,7 @@ for (const language of languages) {
       for (const project of contributions[language]) {
         const card = section.locator('.project-card').filter({ has: page.getByRole('heading', { name: project.name, exact: true }) })
         await expect(card.locator('.project-description')).toHaveText(project.description)
-        await expect(card.locator('a.project-link')).toHaveAttribute('href', project.href)
+        await expectLink(card.locator('a.project-link'), project.href)
       }
       await expect(page.locator('#main-nav a[href="#open-source"]')).toHaveCount(1)
     })
@@ -39,7 +39,7 @@ for (const language of languages) {
         const card = page.locator('.deck-card').filter({ has: page.getByRole('heading', { name: project.name, exact: true }) })
         await expect(card.locator('.project-description')).toHaveText(project.description)
         await expect(card.locator('.stack li')).toHaveText(project.stack)
-        await expect(card.locator('a.project-link')).toHaveAttribute('href', project.href)
+        await expectLink(card.locator('a.project-link'), project.href)
       }
     })
 

@@ -53,7 +53,7 @@ export function CaseStudyButton({ project, labels }: { project: Project; labels:
 
 function CaseStudyDialog({ project, labels, onClose }: { project: Project; labels: UiStrings; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const titleId = `case-${project.href.replace(/\W+/g, '-')}`
+  const titleId = `case-${(project.href ?? project.name).replace(/\W+/g, '-')}`
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -86,9 +86,11 @@ function CaseStudyDialog({ project, labels, onClose }: { project: Project; label
             {project.caseStudy!.map((block, i) => <Block key={i} block={block} label={project.name} />)}
             <p className="case-footer">
               <SuitIcon suit={project.suit} className="project-suit" />
-              <a className="case-link" href={project.href} target="_blank" rel="noreferrer">
-                <SocialIcon kind="github" /> {labels.openSource}
-              </a>
+              {project.href && (
+                <a className="case-link" href={project.href} target="_blank" rel="noreferrer">
+                  <SocialIcon kind="github" /> {labels.openSource}
+                </a>
+              )}
             </p>
           </article>
         </div>

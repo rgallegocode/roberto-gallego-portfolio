@@ -52,7 +52,7 @@ export function ProjectCard({ project, index, label, labels }: { project: Projec
         <CaseStudyButton project={project} labels={labels} />
         <div className="project-bottom">
           <ul className="stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
-          <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${label}: ${project.name}`} title={label}><SocialIcon kind="github" /></a>
+          {project.href && <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${label}: ${project.name}`} title={label}><SocialIcon kind="github" /></a>}
         </div>
       </div>
       {featured && <ProjectGallery images={project.images} />}

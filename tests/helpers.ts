@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
-import type { Page } from '@playwright/test'
+import { expect } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 
 export const languages = ['en', 'es'] as const
 export type Language = (typeof languages)[number]
@@ -8,9 +9,13 @@ export type Language = (typeof languages)[number]
 const readData = (name: string) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'))
 
 type CaseBlock = { h?: string; h3?: string; p?: string; ul?: string[]; table?: { head?: string[]; rows: string[][]; caption?: string } }
-type Project = { name: string; kind: 'project' | 'open_source'; description: string; stack: string[]; href: string; images: { src: string; alt: string }[]; caseStudy: CaseBlock[] | null }
+type Project = { name: string; kind: 'project' | 'open_source'; description: string; stack: string[]; href: string | null; images: { src: string; alt: string }[]; caseStudy: CaseBlock[] | null }
 
 export const homeProjectCount = 3
+
+/** A project in a private repo has no link at all, instead of one that ends in a 404. */
+export const expectLink = (link: Locator, href: string | null) =>
+  href ? expect(link).toHaveAttribute('href', href) : expect(link).toHaveCount(0)
 
 export const copy: Record<Language, { title: string; nav: string[] }> = readData('copy')
 const allProjects: Record<Language, Project[]> = readData('projects')

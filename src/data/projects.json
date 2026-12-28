@@ -190,6 +190,133 @@
       ]
     },
     {
+      "name": "UrbanPulse",
+      "suit": "hearts",
+      "kind": "project",
+      "eyebrow": "Microservices · Team of five · In progress",
+      "description": "Platform to report, assign and track urban incidents in Málaga, for citizens, municipal operators, technicians and auditors. University of Málaga team project.",
+      "detail": "Three Spring Boot services with their own databases. My part: the audit query API, the fault-tolerant client between services, observability, security hardening, and the CI and end-to-end tests. Next step: deploying it to AWS. The repository is private for now.",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "PostGIS",
+        "React Native",
+        "Docker",
+        "Prometheus",
+        "Grafana",
+        "Testcontainers",
+        "GitHub Actions"
+      ],
+      "href": null,
+      "images": [
+        {
+          "src": "projects/urbanpulse/map.jpg",
+          "alt": "Map of Málaga with incidents by status and nearby urban assets, using demo data"
+        },
+        {
+          "src": "projects/urbanpulse/audit.jpg",
+          "alt": "Audit panel fed by the audit query API, with event totals, activity by role and status changes"
+        },
+        {
+          "src": "projects/urbanpulse/grafana.jpg",
+          "alt": "Grafana dashboard with status changes per minute, requests, p95 latency and error rate"
+        },
+        {
+          "src": "projects/urbanpulse/report.jpg",
+          "alt": "New report form with a map pin and the question about public or private places"
+        }
+      ],
+      "caseStudy": [
+        {
+          "h": "Summary"
+        },
+        {
+          "p": "UrbanPulse turns a citizen report into an incident that can be validated, assigned, resolved and audited. It is a University of Málaga project built by a team of five since September 2026, and it is still in progress."
+        },
+        {
+          "table": {
+            "head": [],
+            "rows": [
+              [
+                "Status",
+                "In development; runs locally with Docker Compose"
+              ],
+              [
+                "Team",
+                "Five developers"
+              ],
+              [
+                "My role",
+                "Developer and tester, in charge of the citizen features"
+              ],
+              [
+                "Backend",
+                "Java 17, Spring Boot 3, PostgreSQL + PostGIS"
+              ],
+              [
+                "Client",
+                "React Native (Expo) for web and mobile"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "What I built"
+        },
+        {
+          "h3": "Audit query API"
+        },
+        {
+          "p": "The audit service keeps an insert-only record of every relevant change. A teammate built the ingestion side; I built the API that reads it."
+        },
+        {
+          "ul": [
+            "Verifies RS256 tokens with the public key only, so the service can check a token but never issue one.",
+            "Incident timeline, filters, summary figures and access limited to auditors and administrators.",
+            "CSV and JSON export streamed from a database cursor, with spreadsheet formulas neutralised."
+          ]
+        },
+        {
+          "h3": "Calls between services that can fail"
+        },
+        {
+          "p": "The backend asks another service for urban context, such as weather. That call must never stop a citizen from reporting, so it runs asynchronously after the commit, behind a circuit breaker, and dropped captures are counted in a metric."
+        },
+        {
+          "h3": "Observability"
+        },
+        {
+          "ul": [
+            "JSON logs with a request id that follows a request from one service to the next.",
+            "Domain metrics, latency histograms and a Prometheus and Grafana dashboard.",
+            "A k6 performance baseline."
+          ]
+        },
+        {
+          "h3": "Security and privacy"
+        },
+        {
+          "ul": [
+            "Rate limiting on login, sign-up, reports and uploads, plus a content security policy.",
+            "Photos stay private and are served through signed URLs that expire.",
+            "The exact location of a private place is hidden from the public."
+          ]
+        },
+        {
+          "h3": "Tests and CI"
+        },
+        {
+          "p": "I set up the GitHub Actions pipeline, the API end-to-end suite on a real PostGIS database with Testcontainers, the Playwright suite for the web client and the coverage gate."
+        },
+        {
+          "h": "Next step - AWS"
+        },
+        {
+          "p": "The team has written down two designs. The first deployment will be one EC2 instance behind CloudFront, to stay within the free plan. The target is ECS on Fargate with RDS. Neither is deployed yet; deploying and verifying the first one is my next task."
+        }
+      ]
+    },
+    {
       "name": "Cava Agent",
       "suit": "clubs",
       "kind": "project",
@@ -521,6 +648,133 @@
         },
         {
           "p": "Esta PR no hace jMetalPy más rápido, ni lo pretendía. `add_batch` filtra ahora duplicados que antes dejaba pasar, y ese trabajo extra tiene un coste. El rediseño solo tenía que mantenerlo pequeño: en mi máquina el test de integración pasó de 13,35 s en `main` a 13,77 s, y a 12,34 s tras el merge de la #193, lo que leo como el mismo tiempo y no como una mejora."
+        }
+      ]
+    },
+    {
+      "name": "UrbanPulse",
+      "suit": "hearts",
+      "kind": "project",
+      "eyebrow": "Microservicios · Equipo de cinco · En curso",
+      "description": "Plataforma para reportar, asignar y seguir incidencias urbanas en Málaga, para ciudadanos, operadores municipales, técnicos y auditores. Proyecto en equipo de la Universidad de Málaga.",
+      "detail": "Tres servicios Spring Boot con su propia base de datos. Mi parte: la API de consulta de auditoría, el cliente tolerante a fallos entre servicios, la observabilidad, el refuerzo de la seguridad, y la CI y los tests de extremo a extremo. Próximo paso: desplegarla en AWS. El repositorio es privado por ahora.",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "PostGIS",
+        "React Native",
+        "Docker",
+        "Prometheus",
+        "Grafana",
+        "Testcontainers",
+        "GitHub Actions"
+      ],
+      "href": null,
+      "images": [
+        {
+          "src": "projects/urbanpulse/map.jpg",
+          "alt": "Mapa de Málaga con las incidencias por estado y los activos urbanos cercanos, con datos de demostración"
+        },
+        {
+          "src": "projects/urbanpulse/audit.jpg",
+          "alt": "Panel de auditoría alimentado por la API de consulta, con totales de eventos, actividad por rol y cambios de estado"
+        },
+        {
+          "src": "projects/urbanpulse/grafana.jpg",
+          "alt": "Panel de Grafana con cambios de estado por minuto, peticiones, latencia p95 y tasa de errores"
+        },
+        {
+          "src": "projects/urbanpulse/report.jpg",
+          "alt": "Formulario de nuevo reporte con punto en el mapa y la pregunta de sitio público o privado"
+        }
+      ],
+      "caseStudy": [
+        {
+          "h": "Resumen"
+        },
+        {
+          "p": "UrbanPulse convierte el aviso de un ciudadano en una incidencia que se puede validar, asignar, resolver y auditar. Es un proyecto de la Universidad de Málaga que hacemos entre cinco desde septiembre de 2026 y sigue en curso."
+        },
+        {
+          "table": {
+            "head": [],
+            "rows": [
+              [
+                "Estado",
+                "En desarrollo; funciona en local con Docker Compose"
+              ],
+              [
+                "Equipo",
+                "Cinco desarrolladores"
+              ],
+              [
+                "Mi papel",
+                "Desarrollador y tester, a cargo de las funciones del ciudadano"
+              ],
+              [
+                "Backend",
+                "Java 17, Spring Boot 3, PostgreSQL + PostGIS"
+              ],
+              [
+                "Cliente",
+                "React Native (Expo) para web y móvil"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Qué hice yo"
+        },
+        {
+          "h3": "API de consulta de auditoría"
+        },
+        {
+          "p": "El servicio de auditoría guarda un registro de solo inserción con cada cambio relevante. Un compañero hizo la parte que recibe los eventos; yo hice la API que los consulta."
+        },
+        {
+          "ul": [
+            "Verifica tokens RS256 solo con la clave pública, así que puede comprobar un token pero nunca emitirlo.",
+            "Línea temporal de cada incidencia, filtros, cifras de resumen y acceso limitado a auditores y administradores.",
+            "Exportación a CSV y JSON en streaming desde un cursor de la base de datos, con las fórmulas de hoja de cálculo neutralizadas."
+          ]
+        },
+        {
+          "h3": "Llamadas entre servicios que pueden fallar"
+        },
+        {
+          "p": "El backend pide a otro servicio el contexto urbano, como la meteorología. Esa llamada nunca debe impedir que un ciudadano reporte, así que se hace de forma asíncrona tras el commit, detrás de un circuit breaker, y una métrica cuenta las capturas descartadas."
+        },
+        {
+          "h3": "Observabilidad"
+        },
+        {
+          "ul": [
+            "Logs JSON con un identificador que sigue cada petición de un servicio al siguiente.",
+            "Métricas de dominio, histogramas de latencia y un panel con Prometheus y Grafana.",
+            "Una línea base de rendimiento con k6."
+          ]
+        },
+        {
+          "h3": "Seguridad y privacidad"
+        },
+        {
+          "ul": [
+            "Limitación de tasa en acceso, registro, reportes y subidas, y una política de seguridad de contenido.",
+            "Las fotos son privadas y se sirven con URL firmadas que caducan.",
+            "La ubicación exacta de un lugar privado se oculta al público."
+          ]
+        },
+        {
+          "h3": "Tests y CI"
+        },
+        {
+          "p": "Monté el pipeline de GitHub Actions, los tests de extremo a extremo de la API sobre una base PostGIS real con Testcontainers, los de Playwright para el cliente web y el umbral de cobertura."
+        },
+        {
+          "h": "Próximo paso - AWS"
+        },
+        {
+          "p": "El equipo ha documentado dos diseños. El primer despliegue será una instancia EC2 detrás de CloudFront, para no salir del plan gratuito. El objetivo es ECS con Fargate y RDS. Ninguno está desplegado todavía; desplegar y verificar el primero es mi siguiente tarea."
         }
       ]
     },

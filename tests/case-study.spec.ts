@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { languages, openDeck, openIn, projects, techDemand } from './helpers'
+import { expectLink, languages, openDeck, openIn, projects, techDemand } from './helpers'
 
 const strip = (text: string) => text.replace(/`/g, '')
 
@@ -28,7 +28,7 @@ for (const language of languages) {
         for (const table of blocks.filter((b) => b.table).map((b) => b.table!)) {
           for (const row of table.rows) for (const cell of row) await expect(dialog.locator('td, tbody th', { hasText: strip(cell) }).first()).toBeAttached()
         }
-        await expect(dialog.locator('.case-link')).toHaveAttribute('href', project.href)
+        await expectLink(dialog.locator('.case-link'), project.href)
 
         // Escape closes only the case study: the deck stays open and focus goes back to the button
         await page.keyboard.press('Escape')

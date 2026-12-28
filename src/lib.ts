@@ -26,7 +26,8 @@ export type Project = {
   description: string
   detail: string
   stack: string[]
-  href: string
+  /** null = private repo: no link is shown */
+  href: string | null
   images: { src: string; alt: string }[]
   caseStudy: CaseBlock[] | null
 }
