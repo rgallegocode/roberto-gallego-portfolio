@@ -210,8 +210,8 @@
       "href": null,
       "images": [
         {
-          "src": "projects/urbanpulse/map.jpg",
-          "alt": "Map of Málaga with incidents by status and nearby urban assets, using demo data"
+          "src": "projects/urbanpulse/map-3d.jpg",
+          "alt": "Dark map of a Málaga neighbourhood with 3D buildings and urban assets such as bus stops and bins, using demo data"
         },
         {
           "src": "projects/urbanpulse/audit.jpg",
@@ -672,8 +672,8 @@
       "href": null,
       "images": [
         {
-          "src": "projects/urbanpulse/map.jpg",
-          "alt": "Mapa de Málaga con las incidencias por estado y los activos urbanos cercanos, con datos de demostración"
+          "src": "projects/urbanpulse/map-3d.jpg",
+          "alt": "Mapa oscuro de un barrio de Málaga con edificios en 3D y activos urbanos como paradas y contenedores, con datos de demostración"
         },
         {
           "src": "projects/urbanpulse/audit.jpg",
