@@ -1,7 +1,24 @@
 {
   "en": [
     {
-      "name": "jMetalPy: three bug fixes",
+      "name": "LangChain (150,000+ stars): reported a bug and co-authored the fix",
+      "suit": "spades",
+      "kind": "open_source",
+      "eyebrow": "Open source · Co-authored",
+      "description": "I reported that LangChain (150,000+ GitHub stars) silently lost token usage data when rebuilding AI messages from dictionaries, and wrote the first fix. The LangChain team extended it to every message type and credited me as co-author.",
+      "detail": "Issue #41675, fixed in #42696 and released in langchain-core 1.9.8.",
+      "stack": [
+        "Python",
+        "LangChain",
+        "Pydantic",
+        "pytest"
+      ],
+      "href": "https://github.com/langchain-ai/langchain/pull/42696",
+      "images": [],
+      "caseStudy": null
+    },
+    {
+      "name": "jMetalPy (600+ stars): three merged bug fixes",
       "suit": "spades",
       "kind": "open_source",
       "eyebrow": "Open source · Merged",
@@ -463,7 +480,24 @@
   ],
   "es": [
     {
-      "name": "jMetalPy: tres correcciones",
+      "name": "LangChain (150.000+ estrellas): bug reportado y coautor del arreglo",
+      "suit": "spades",
+      "kind": "open_source",
+      "eyebrow": "Open source · Coautoría",
+      "description": "Reporté que LangChain (150.000+ estrellas en GitHub) perdía sin avisar los datos de uso de tokens al reconstruir mensajes de IA desde diccionarios, y escribí el primer arreglo. El equipo de LangChain lo amplió a todos los tipos de mensaje y me reconoció como coautor.",
+      "detail": "Issue #41675, corregida en la #42696 y publicada en langchain-core 1.9.8.",
+      "stack": [
+        "Python",
+        "LangChain",
+        "Pydantic",
+        "pytest"
+      ],
+      "href": "https://github.com/langchain-ai/langchain/pull/42696",
+      "images": [],
+      "caseStudy": null
+    },
+    {
+      "name": "jMetalPy (600+ estrellas): tres correcciones aceptadas",
       "suit": "spades",
       "kind": "open_source",
       "eyebrow": "Open source · Mergeada",
