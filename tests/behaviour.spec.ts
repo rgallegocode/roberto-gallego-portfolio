@@ -175,33 +175,45 @@ test.describe('the whole deck', () => {
     await expect(dialog).toHaveCount(0)
   })
 
-  for (const width of [1440, 360]) {
-    test(`every card opens its details, with its screenshots, at ${width}px`, async ({ page }) => {
+  for (const width of [1440, 900, 360]) {
+    test(`every row unfolds its screenshots and explanation, one at a time, at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
       await openIn(page, 'es')
       await openDeck(page)
       for (const [i, project] of projects.es.entries()) {
-        const opener = page.locator('.deck-card').nth(i).locator('.details-open')
-        await opener.click()
-        const details = page.locator('.details-dialog[open]')
-        await expect(details.locator('h2')).toHaveText(project.name)
-        await expect(details.locator('.project-description')).toHaveText(project.description)
-        await expect(details.locator('.project-shot img')).toHaveCount(project.images.length > 0 ? 1 : 0)
+        const row = page.locator('.deck-card').nth(i)
+        const toggle = row.locator('.details-open')
+        // from the keyboard, so focus must stay on the button
+        await toggle.press('Enter')
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+        await expect(toggle).toBeFocused()
+        await expect(page.locator('.deck-card.is-open')).toHaveCount(1)
+        await expect(row.locator('.project-detail')).toHaveText(project.detail)
+        await expect(row.locator('.stack li')).toHaveText(project.stack)
+        await expect(row.locator('.project-thumbs button')).toHaveCount(project.images.length > 1 ? project.images.length : 0)
+        await expect(row.locator('h3')).toBeInViewport()
         await loadAllImages(page)
-        expect(await details.locator('img').evaluateAll((images) => images.filter((image) => !(image as HTMLImageElement).naturalWidth).length)).toBe(0)
-        expect(await details.locator('.deck-scroll').evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
-        if (i === 0) {
-          const { violations } = await new AxeBuilder({ page }).include('.details-dialog').withTags(['wcag2a', 'wcag2aa']).analyze()
-          expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([])
-        }
-        // Escape closes only the details: the deck stays open and focus goes back to the button
-        await page.keyboard.press('Escape')
-        await expect(details).toHaveCount(0)
-        await expect(page.locator('.deck-dialog[open]')).toHaveCount(1)
-        await expect(opener).toBeFocused()
+        expect(await row.locator('img').evaluateAll((images) => images.filter((image) => !(image as HTMLImageElement).naturalWidth).length)).toBe(0)
+        expect(await page.locator('.deck-scroll').evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+        expect(await row.evaluate((el) => {
+          const outer = el.getBoundingClientRect()
+          return [...el.querySelectorAll('*')].filter((child) => { const box = child.getBoundingClientRect(); return box.right > outer.right + 1 || box.bottom > outer.bottom + 1 }).map((child) => child.className)
+        })).toEqual([])
+        const { violations } = await new AxeBuilder({ page }).include('.deck-card.is-open').withTags(['wcag2a', 'wcag2aa']).analyze()
+        expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([])
       }
+      await page.locator('.deck-card.is-open .details-open').click()
+      await expect(page.locator('.deck-card.is-open')).toHaveCount(0)
     })
   }
+
+  test('a click on the screenshot opens the row', async ({ page }) => {
+    await openIn(page, 'en')
+    await openDeck(page)
+    const box = (await page.locator('.deck-card .project-shot').first().boundingBox())!
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await expect(page.locator('.deck-card').first()).toHaveClass(/is-open/)
+  })
 
   test('clicks inside the deck do not close it', async ({ page }) => {
     await openIn(page, 'en')

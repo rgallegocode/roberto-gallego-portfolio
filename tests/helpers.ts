@@ -9,7 +9,7 @@ export type Language = (typeof languages)[number]
 const readData = (name: string) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'))
 
 type CaseBlock = { h?: string; h3?: string; p?: string; ul?: string[]; table?: { head?: string[]; rows: string[][]; caption?: string } }
-type Project = { name: string; kind: 'project' | 'open_source'; description: string; stack: string[]; href: string | null; images: { src: string; alt: string }[]; caseStudy: CaseBlock[] | null }
+type Project = { name: string; kind: 'project' | 'open_source'; description: string; detail: string; stack: string[]; href: string | null; images: { src: string; alt: string }[]; caseStudy: CaseBlock[] | null }
 
 export const homeProjectCount = 3
 

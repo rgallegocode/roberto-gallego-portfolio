@@ -16,6 +16,7 @@ for (const language of languages) {
       await openDeck(page)
       for (const project of withStudy) {
         const card = page.locator('.deck-card', { has: page.locator('h3', { hasText: project.name }) })
+        await card.locator('.details-open').click()
         const opener = card.locator('.case-open')
         await opener.click()
         const dialog = page.locator('.case-dialog[open]')
@@ -55,7 +56,8 @@ for (const language of languages) {
       await page.setViewportSize(viewport)
       await openIn(page, language)
       await openDeck(page)
-      await page.locator('.deck-card .case-open').first().click()
+      await page.locator('.deck-card').nth(projects[language].indexOf(withStudy[0])).locator('.details-open').click()
+      await page.locator('.deck-card .case-open').click()
       await page.locator('.case-dialog[open]').waitFor()
       const problems = await page.evaluate(() => {
         const hits: string[] = []

@@ -2,32 +2,36 @@ import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { assetPath, rankOf } from '../lib'
 import type { Project, Suit, UiStrings } from '../lib'
-import { CaseStudyButton, ProjectDialog } from './CaseStudy'
+import { CaseStudyButton } from './CaseStudy'
 import { SocialIcon, SuitIcon } from './SuitIcon'
 
 const rankLabels = ['A', 'K', 'Q', 'J']
 
 const webpOf = (file: string) => file.replace(/\.(jpe?g|png)$/i, '.webp')
 
-function ProjectGallery({ images }: { images: Project['images'] }) {
+/** A screenshot, as .webp when the browser takes it. */
+export function Shot({ src, alt, width }: { src: string; alt: string; width: number }) {
+  return (
+    <picture>
+      <source srcSet={assetPath(webpOf(src))} type="image/webp" />
+      <img src={assetPath(src)} width={width} height={width * 0.625} loading="lazy" decoding="async" alt={alt} />
+    </picture>
+  )
+}
+
+export function ProjectGallery({ images }: { images: Project['images'] }) {
   const [active, setActive] = useState(0)
   const image = images[active]
   return (
     <div className="project-gallery">
       <a className="project-shot" href={assetPath(image.src)} target="_blank" rel="noreferrer">
-        <picture>
-          <source srcSet={assetPath(webpOf(image.src))} type="image/webp" />
-          <img src={assetPath(image.src)} width={1600} height={1000} loading="lazy" decoding="async" alt={image.alt} />
-        </picture>
+        <Shot src={image.src} alt={image.alt} width={1600} />
       </a>
       {images.length > 1 && (
         <div className="project-thumbs">
           {images.map((item, i) => (
             <button key={item.src} type="button" className={i === active ? 'is-active' : ''} aria-pressed={i === active} aria-label={item.alt} onClick={() => setActive(i)}>
-              <picture>
-                <source srcSet={assetPath(webpOf(item.src))} type="image/webp" />
-                <img src={assetPath(item.src)} width={160} height={100} loading="lazy" decoding="async" alt="" />
-              </picture>
+              <Shot src={item.src} alt="" width={160} />
             </button>
           ))}
         </div>
@@ -44,31 +48,6 @@ export function ProjectLink({ project, githubLabel, labels }: { project: Project
     <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${label}: ${project.name}`} title={label}>
       {isRepo ? <SocialIcon kind="github" /> : <span aria-hidden="true">↗</span>}
     </a>
-  )
-}
-
-/** Opens the full card from the deck: screenshots and the long explanation. */
-export function DetailsButton({ project, githubLabel, labels }: { project: Project; githubLabel: string; labels: UiStrings }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <>
-      <button type="button" className="details-open" aria-haspopup="dialog" aria-label={`${labels.details}: ${project.name}`} onClick={() => setOpen(true)}>
-        {labels.details} <span aria-hidden="true">→</span>
-      </button>
-      {open && (
-        <ProjectDialog project={project} labels={labels} className="details-dialog" onClose={() => setOpen(false)}>
-          {project.images.length > 0 && <ProjectGallery images={project.images} />}
-          <div className="details-body">
-            <p className="project-description">{project.description}</p>
-            <p className="project-detail">{project.detail}</p>
-            <div className="project-bottom">
-              <ul className="stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
-              <ProjectLink project={project} githubLabel={githubLabel} labels={labels} />
-            </div>
-          </div>
-        </ProjectDialog>
-      )}
-    </>
   )
 }
 

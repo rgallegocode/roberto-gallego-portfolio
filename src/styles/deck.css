@@ -69,18 +69,37 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 .deck-status { display: flex; align-items: center; gap: 16px; min-height: 34px; color: var(--muted); font: .76rem var(--font-mono); }
 .deck-status p { margin: 0; }
 
-.deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.deck-card { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 340px; padding: 20px; border-radius: 10px; background: var(--card-cream); color: var(--green); box-shadow: 0 10px 20px rgba(0, 0, 0, .25); transition: transform .3s var(--ease-deal), box-shadow .3s ease; }
-.deck-card::before { content: ''; position: absolute; inset: 7px; border: 1px solid currentColor; border-radius: 6px; opacity: .14; pointer-events: none; }
-.deck-card:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 18px 26px rgba(0, 0, 0, .32); }
+/* one row per project: screenshot on the left, the whole row opens it */
+.deck-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.deck-card { position: relative; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px); min-width: 0; padding: 16px; scroll-margin-top: 12px; border-radius: 12px; background: var(--card-cream); color: var(--green); box-shadow: 0 10px 20px rgba(0, 0, 0, .25); transition: transform .3s var(--ease-deal), box-shadow .3s ease; }
 .deck-card.suit-hearts { background: var(--red-card); color: #fff4ed; }
 .deck-card.suit-diamonds { background: var(--gold-card); color: #14251f; }
 .deck-card.suit-clubs { background: var(--sage-card); color: #14251f; }
-.deck-card .card-eyebrow { margin: 20px 0 0; color: inherit; opacity: .95; }
-.deck-card h3 { margin: 10px 0 12px; font: 600 1.55rem/1.05 var(--font-serif); letter-spacing: -.03em; overflow-wrap: break-word; hyphens: auto; }
-.deck-card .project-description { font-size: .92rem; }
-.deck-card .project-bottom { padding-top: 22px; }
-.deck-card .project-link { width: 44px; height: 44px; }
+.deck-card:not(.is-open):hover { transform: translateY(-4px); box-shadow: 0 18px 26px rgba(0, 0, 0, .32); }
+.deck-card.is-open:has(.project-gallery) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.deck-media { min-width: 0; }
+.deck-card:not(.is-open) .project-shot img { transition: transform .5s var(--ease-deal); }
+.deck-card:not(.is-open):hover .project-shot img { transform: scale(1.04); }
+/* no screenshots: the back of a card instead of an empty gap */
+.deck-cover { display: flex; align-items: center; justify-content: center; gap: 14px; aspect-ratio: 16 / 10; border: 1px solid rgba(16, 25, 23, .3); border-radius: 6px; background: repeating-linear-gradient(45deg, rgba(213, 174, 110, .1) 0 2px, transparent 2px 14px), repeating-linear-gradient(-45deg, rgba(213, 174, 110, .1) 0 2px, transparent 2px 14px), var(--felt); box-shadow: inset 0 0 0 8px var(--felt), inset 0 0 0 9px var(--rail); color: var(--gold); font: 600 3.4rem/1 var(--font-serif); }
+.deck-cover .suit-icon { width: 3rem; height: 3rem; }
+.deck-body { display: flex; flex-direction: column; min-width: 0; padding: 4px 6px 2px 0; }
+.deck-card .card-topline { gap: 16px; }
+.deck-card .card-eyebrow { margin: 4px 0 0; color: inherit; opacity: .95; }
+.deck-rank { display: inline-flex; flex: none; align-items: center; gap: 6px; font: 600 1.35rem/1 var(--font-serif); }
+.deck-rank .suit-icon { width: 1.25rem; height: 1.25rem; }
+.deck-card h3 { margin: 8px 0 10px; font: 600 1.7rem/1.08 var(--font-serif); letter-spacing: -.03em; overflow-wrap: break-word; hyphens: auto; }
+.deck-card .project-description { margin-bottom: 14px; font-size: .96rem; }
+.deck-card:not(.is-open) .project-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.deck-card .project-detail { margin-bottom: 18px; font-size: .94rem; line-height: 1.6; }
+.deck-card .case-open { margin: 0 0 18px; }
+.deck-card .stack { max-width: none; }
+.deck-card .stack-more { border-color: transparent; padding-inline: 2px; }
+.deck-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; }
+.deck-card .details-open { margin: 0; }
+/* the button covers its closed row, so a click anywhere opens it; the link stays above */
+.deck-card:not(.is-open) .details-open::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.deck-card .project-link { position: relative; z-index: 1; width: 44px; height: 44px; }
 
 .deck-empty { display: grid; justify-items: center; gap: 14px; padding: 60px 16px; color: var(--muted); text-align: center; }
 .deck-empty-suit { width: 3rem; height: 3rem; color: var(--rail); }
@@ -109,9 +128,12 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
   .table-felt { border-radius: 18px; }
   .deck-dialog { width: 100vw; height: 100dvh; border-width: 0; border-radius: 0; box-shadow: none; }
   .credential { flex-direction: column; align-items: flex-start; }
+  .deck-card, .deck-card.is-open:has(.project-gallery) { grid-template-columns: minmax(0, 1fr); }
+  .deck-card:not(.is-open) .project-description { -webkit-line-clamp: 5; line-clamp: 5; }
+  .deck-body { padding: 0 4px 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .deck-button, .deck-close, .tech-chip, .deck-card, .credential, .poker-chip { transition: none; }
+  .deck-button, .deck-close, .tech-chip, .deck-card, .deck-card:not(.is-open) .project-shot img, .credential, .poker-chip { transition: none; }
 }
 
 /* case study: the long write-up behind a project card */
@@ -119,11 +141,7 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 .case-open:hover, .case-open:focus-visible, .details-open:hover, .details-open:focus-visible { background: var(--gold); color: var(--felt); }
 .deck-card .case-open, .deck-card .details-open { border-color: currentColor; }
 .case-dialog { width: min(880px, calc(100vw - 32px)); }
-.case-dialog .deck-header .card-eyebrow, .details-dialog .deck-header .card-eyebrow { margin: 0 0 6px; }
-.details-dialog { width: min(1040px, calc(100vw - 32px)); }
-.details-body { max-width: 78ch; margin: 24px auto 0; }
-.details-body .project-description { font-size: 1.1rem; }
-.details-body .project-detail { font-size: .98rem; line-height: 1.65; }
+.case-dialog .deck-header .card-eyebrow { margin: 0 0 6px; }
 .case-body { max-width: 72ch; margin: 0 auto; font-size: .98rem; line-height: 1.65; }
 .case-body h3 { margin: 34px 0 10px; font: 600 1.45rem/1.2 var(--font-serif); color: var(--gold); }
 .case-body h3:first-child { margin-top: 0; }

@@ -102,7 +102,7 @@ export type UiStrings = {
   skip: string; menu: string; mainNav: string; home: string; tableNav: string
   viewAll: string; deckTitle: string; close: string; searchLabel: string; searchPlaceholder: string; techLabel: string
   moreTechs: string; fewerTechs: string; results: string; clear: string; noMatch: string
-  readCase: string; openSource: string; openDemo: string; details: string
+  readCase: string; openSource: string; openDemo: string; details: string; fewerDetails: string
 }
 
 /** Interface strings that are not part of the generated content JSON. */
@@ -111,12 +111,12 @@ export const uiStrings: Record<Language, UiStrings> = {
     skip: 'Skip to content', menu: 'Open menu', mainNav: 'Main navigation', home: 'Roberto Gallego Barbarán, back to top', tableNav: 'Section index',
     viewAll: 'See the whole deck', deckTitle: 'The whole deck', close: 'Close', searchLabel: 'Search by name', searchPlaceholder: 'Project name', techLabel: 'Filter by technology',
     moreTechs: 'More', fewerTechs: 'Fewer', results: '{shown} of {total} cards', clear: 'Clear filters', noMatch: 'No card matches this hand.',
-    readCase: 'Read the case study', openSource: 'See the pull request on GitHub', openDemo: 'Open the live demo', details: 'More details',
+    readCase: 'Read the case study', openSource: 'See the pull request on GitHub', openDemo: 'Open the live demo', details: 'More details', fewerDetails: 'Fewer details',
   },
   es: {
     skip: 'Saltar al contenido', menu: 'Abrir menú', mainNav: 'Navegación principal', home: 'Roberto Gallego Barbarán, volver arriba', tableNav: 'Índice de secciones',
     viewAll: 'Ver toda la baraja', deckTitle: 'Toda la baraja', close: 'Cerrar', searchLabel: 'Buscar por nombre', searchPlaceholder: 'Nombre del proyecto', techLabel: 'Filtrar por tecnología',
     moreTechs: 'Más', fewerTechs: 'Menos', results: '{shown} de {total} cartas', clear: 'Quitar filtros', noMatch: 'Ninguna carta encaja con esta jugada.',
-    readCase: 'Leer el caso de estudio', openSource: 'Ver la pull request en GitHub', openDemo: 'Abrir la demo', details: 'Más detalles',
+    readCase: 'Leer el caso de estudio', openSource: 'Ver la pull request en GitHub', openDemo: 'Abrir la demo', details: 'Más detalles', fewerDetails: 'Menos detalles',
   },
 }

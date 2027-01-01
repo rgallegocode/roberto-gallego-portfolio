@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { rankOf, techDemand } from '../lib'
+import { prefersReducedMotion, rankOf, techDemand } from '../lib'
 import type { Project, UiStrings } from '../lib'
-import { DetailsButton, ProjectLink } from './Cards'
+import { ProjectGallery, ProjectLink, Shot } from './Cards'
 import { SuitIcon } from './SuitIcon'
 import { CaseStudyButton } from './CaseStudy'
 
 // the rest stay behind "more" so a long stack never pushes the cards out of view
 const visibleTechs = 12
+// a closed row shows only the main ones
+const rowTechs = 5
 
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
@@ -21,6 +23,7 @@ export function ProjectDeck({ projects, labels, githubLabel, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<string[]>([])
+  const [openName, setOpenName] = useState<string | null>(null)
   const [showAllTechs, setShowAllTechs] = useState(false)
 
   useEffect(() => {
@@ -93,8 +96,8 @@ export function ProjectDeck({ projects, labels, githubLabel, onClose }: Props) {
           </div>
 
           {matches.length > 0 ? (
-            <ul className="deck-grid">
-              {matches.map((project) => <DeckCard key={project.name} project={project} rank={rankOf(projects.indexOf(project))} githubLabel={githubLabel} labels={labels} />)}
+            <ul className="deck-list">
+              {matches.map((project) => <DeckCard key={project.name} project={project} rank={rankOf(projects.indexOf(project))} githubLabel={githubLabel} labels={labels} isOpen={project.name === openName} onToggle={() => setOpenName(project.name === openName ? null : project.name)} />)}
             </ul>
           ) : (
             <div className="deck-empty">
@@ -108,21 +111,46 @@ export function ProjectDeck({ projects, labels, githubLabel, onClose }: Props) {
   )
 }
 
-function DeckCard({ project, rank, githubLabel, labels }: { project: Project; rank: string; githubLabel: string; labels: UiStrings }) {
+type DeckCardProps = { project: Project; rank: string; githubLabel: string; labels: UiStrings; isOpen: boolean; onToggle: () => void }
+
+/** A row with its main screenshot; opening it unfolds the gallery and the whole explanation in place. */
+function DeckCard({ project, rank, githubLabel, labels, isOpen, onToggle }: DeckCardProps) {
+  const rowRef = useRef<HTMLLIElement>(null)
+  const [cover] = project.images
+  const label = isOpen ? labels.fewerDetails : labels.details
+  const techs = isOpen ? project.stack : project.stack.slice(0, rowTechs)
+  const hidden = project.stack.length - techs.length
+
+  // opening a row closes the one above it, so this one may have moved out of view
+  useEffect(() => {
+    if (isOpen) rowRef.current?.scrollIntoView({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  }, [isOpen])
+
   return (
-    <li className={`deck-card suit-${project.suit}`}>
-      <div className="card-topline">
-        <span className="card-rank">{rank}</span>
-        <SuitIcon suit={project.suit} className="project-suit" />
+    <li ref={rowRef} className={`deck-card suit-${project.suit}${isOpen ? ' is-open' : ''}`}>
+      <div className="deck-media">
+        {!cover && <div className="deck-cover" aria-hidden="true"><span>{rank}</span><SuitIcon suit={project.suit} /></div>}
+        {cover && (isOpen ? <ProjectGallery images={project.images} /> : <div className="project-shot"><Shot src={cover.src} alt={cover.alt} width={800} /></div>)}
       </div>
-      <p className="card-eyebrow">{project.eyebrow}</p>
-      <h3>{project.name}</h3>
-      <p className="project-description">{project.description}</p>
-      <DetailsButton project={project} githubLabel={githubLabel} labels={labels} />
-      <CaseStudyButton project={project} labels={labels} />
-      <div className="project-bottom">
-        <ul className="stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
-        <ProjectLink project={project} githubLabel={githubLabel} labels={labels} />
+      <div className="deck-body">
+        <div className="card-topline">
+          <p className="card-eyebrow">{project.eyebrow}</p>
+          <span className="deck-rank">{rank}<SuitIcon suit={project.suit} /></span>
+        </div>
+        <h3>{project.name}</h3>
+        <p className="project-description">{project.description}</p>
+        {isOpen && <p className="project-detail">{project.detail}</p>}
+        {isOpen && <CaseStudyButton project={project} labels={labels} />}
+        <ul className="stack">
+          {techs.map((item) => <li key={item}>{item}</li>)}
+          {hidden > 0 && <li className="stack-more">+{hidden}</li>}
+        </ul>
+        <div className="deck-actions">
+          <button type="button" className="details-open" aria-expanded={isOpen} aria-label={`${label}: ${project.name}`} onClick={onToggle}>
+            {label} <span aria-hidden="true">{isOpen ? '↑' : '↓'}</span>
+          </button>
+          <ProjectLink project={project} githubLabel={githubLabel} labels={labels} />
+        </div>
       </div>
     </li>
   )

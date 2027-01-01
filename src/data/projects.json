@@ -404,8 +404,8 @@
       "suit": "spades",
       "kind": "project",
       "eyebrow": "Multiplayer game · Cross-platform",
-      "description": "A cross-platform online board game about settling an island, for 3 to 6 players, each on their own phone, tablet or computer, with nothing to install. Any resemblance to a game that starts with C and ends with atan is pure coincidence.",
-      "detail": "It runs in the browser, with a layout for each screen size, and includes expansions, sea scenarios and automatic opponents. The rules engine is deterministic and separate from the server and the interface. The server stores the seed and every action, so it can rebuild a game after a restart, and sends each player only what they are allowed to see. 331 engine and server tests, including full games between bots, plus Playwright tests with six phones at once. The repository is private for now.",
+      "description": "Cross-platform board game about settling an island, for 3 to 6 players. Any resemblance to a game that starts with C and ends with atan is pure coincidence.",
+      "detail": "Everyone plays from their own phone, tablet or computer, in the browser and with nothing to install. It has a layout for each screen size and includes expansions, sea scenarios and automatic opponents. The rules engine is deterministic and separate from the server and the interface. The server stores the seed and every action, so it can rebuild a game after a restart, and sends each player only what they are allowed to see. 331 engine and server tests, including full games between bots, plus Playwright tests with six phones at once. The repository is private for now.",
       "stack": [
         "TypeScript",
         "React",
@@ -477,7 +477,20 @@
         "Docker"
       ],
       "href": "https://github.com/JavierStark/Project-CantonDaml-IoBuilders-UMA",
-      "images": [],
+      "images": [
+        {
+          "src": "projects/canton-daml/dashboard.jpg",
+          "alt": "Dashboard with bond holdings, their status and which Canton participants can see each one, using demo data"
+        },
+        {
+          "src": "projects/canton-daml/dvp.jpg",
+          "alt": "Delivery-versus-Payment form and an active proposal that swaps bonds for cash between two parties"
+        },
+        {
+          "src": "projects/canton-daml/pending.jpg",
+          "alt": "Pending transfer between two participants, with the options to accept, reject or withdraw it"
+        }
+      ],
       "caseStudy": null
     },
     {
@@ -494,7 +507,20 @@
         "JWT"
       ],
       "href": "https://github.com/rgallegocode/Bancosol",
-      "images": [],
+      "images": [
+        {
+          "src": "projects/bancosol/store.jpg",
+          "alt": "A store in the Captain module, with its details, shifts, partners and volunteers, using demo data"
+        },
+        {
+          "src": "projects/bancosol/captain.jpg",
+          "alt": "Captain panel listing only the stores assigned to that user"
+        },
+        {
+          "src": "projects/bancosol/incidents.jpg",
+          "alt": "Incidents and feedback reported from the stores, with their urgency"
+        }
+      ],
       "caseStudy": null
     },
     {
@@ -917,8 +943,8 @@
       "suit": "spades",
       "kind": "project",
       "eyebrow": "Juego multijugador · Multiplataforma",
-      "description": "Juego de mesa online y multiplataforma de colonizar una isla, para 3 a 6 jugadores, cada uno desde su móvil, tableta u ordenador y sin instalar nada. Cualquier parecido con un juego que empieza por C y acaba por atán es pura coincidencia.",
-      "detail": "Funciona en el navegador, con un diseño para cada tamaño de pantalla, e incluye expansiones, escenarios de mar y rivales automáticos. El motor de reglas es determinista y está separado del servidor y de la interfaz. El servidor guarda la semilla y cada acción, así que puede reconstruir una partida tras un reinicio, y envía a cada jugador solo lo que puede ver. 331 tests de motor y servidor, con partidas completas entre bots, y tests de Playwright con seis móviles a la vez. El repositorio es privado por ahora.",
+      "description": "Juego de mesa multiplataforma de colonizar una isla, para 3 a 6 jugadores. Cualquier parecido con un juego que empieza por C y acaba por atán es pura coincidencia.",
+      "detail": "Cada uno juega desde su móvil, tableta u ordenador, en el navegador y sin instalar nada. Tiene un diseño para cada tamaño de pantalla e incluye expansiones, escenarios de mar y rivales automáticos. El motor de reglas es determinista y está separado del servidor y de la interfaz. El servidor guarda la semilla y cada acción, así que puede reconstruir una partida tras un reinicio, y envía a cada jugador solo lo que puede ver. 331 tests de motor y servidor, con partidas completas entre bots, y tests de Playwright con seis móviles a la vez. El repositorio es privado por ahora.",
       "stack": [
         "TypeScript",
         "React",
@@ -990,7 +1016,20 @@
         "Docker"
       ],
       "href": "https://github.com/JavierStark/Project-CantonDaml-IoBuilders-UMA",
-      "images": [],
+      "images": [
+        {
+          "src": "projects/canton-daml/dashboard.jpg",
+          "alt": "Panel con los bonos, su estado y qué participantes de Canton ven cada uno, con datos de demostración"
+        },
+        {
+          "src": "projects/canton-daml/dvp.jpg",
+          "alt": "Formulario de entrega contra pago y una propuesta activa que cambia bonos por efectivo entre dos partes"
+        },
+        {
+          "src": "projects/canton-daml/pending.jpg",
+          "alt": "Transferencia pendiente entre dos participantes, con las opciones de aceptarla, rechazarla o retirarla"
+        }
+      ],
       "caseStudy": null
     },
     {
@@ -1007,7 +1046,20 @@
         "JWT"
       ],
       "href": "https://github.com/rgallegocode/Bancosol",
-      "images": [],
+      "images": [
+        {
+          "src": "projects/bancosol/store.jpg",
+          "alt": "Una tienda en el módulo de Capitán, con sus datos, turnos, colaboradores y voluntarios, con datos de demostración"
+        },
+        {
+          "src": "projects/bancosol/captain.jpg",
+          "alt": "Panel del Capitán, que lista solo las tiendas asignadas a ese usuario"
+        },
+        {
+          "src": "projects/bancosol/incidents.jpg",
+          "alt": "Incidencias y mensajes enviados desde las tiendas, con su urgencia"
+        }
+      ],
       "caseStudy": null
     },
     {

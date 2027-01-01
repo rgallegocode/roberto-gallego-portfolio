@@ -38,7 +38,12 @@ for (const language of languages) {
       for (const project of projects[language]) {
         const card = page.locator('.deck-card').filter({ has: page.getByRole('heading', { name: project.name, exact: true }) })
         await expect(card.locator('.project-description')).toHaveText(project.description)
-        await expect(card.locator('.stack li')).toHaveText(project.stack)
+        await expect(card.locator('.deck-media img')).toHaveCount(project.images.length > 0 ? 1 : 0)
+        // a closed row lists the first technologies and counts the rest
+        const techs = (await card.locator('.stack li:not(.stack-more)').allTextContents())
+        expect(techs).toEqual(project.stack.slice(0, techs.length))
+        const rest = project.stack.length - techs.length
+        await expect(card.locator('.stack-more')).toHaveText(rest > 0 ? [`+${rest}`] : [])
         await expectLink(card.locator('a.project-link'), project.href)
         if (project.href) await expect(card.locator('a.project-link')).toHaveAttribute('title', project.href.startsWith('https://github.com/') ? /GitHub/ : /demo/)
       }
