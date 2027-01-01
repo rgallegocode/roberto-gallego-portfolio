@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { copy, homeProjectCount, languages, loadAllImages, openDeck, openIn, projects } from './helpers'
 
@@ -173,6 +174,34 @@ test.describe('the whole deck', () => {
     await page.mouse.click(4, 450)
     await expect(dialog).toHaveCount(0)
   })
+
+  for (const width of [1440, 360]) {
+    test(`every card opens its details, with its screenshots, at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await openIn(page, 'es')
+      await openDeck(page)
+      for (const [i, project] of projects.es.entries()) {
+        const opener = page.locator('.deck-card').nth(i).locator('.details-open')
+        await opener.click()
+        const details = page.locator('.details-dialog[open]')
+        await expect(details.locator('h2')).toHaveText(project.name)
+        await expect(details.locator('.project-description')).toHaveText(project.description)
+        await expect(details.locator('.project-shot img')).toHaveCount(project.images.length > 0 ? 1 : 0)
+        await loadAllImages(page)
+        expect(await details.locator('img').evaluateAll((images) => images.filter((image) => !(image as HTMLImageElement).naturalWidth).length)).toBe(0)
+        expect(await details.locator('.deck-scroll').evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+        if (i === 0) {
+          const { violations } = await new AxeBuilder({ page }).include('.details-dialog').withTags(['wcag2a', 'wcag2aa']).analyze()
+          expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([])
+        }
+        // Escape closes only the details: the deck stays open and focus goes back to the button
+        await page.keyboard.press('Escape')
+        await expect(details).toHaveCount(0)
+        await expect(page.locator('.deck-dialog[open]')).toHaveCount(1)
+        await expect(opener).toBeFocused()
+      }
+    })
+  }
 
   test('clicks inside the deck do not close it', async ({ page }) => {
     await openIn(page, 'en')

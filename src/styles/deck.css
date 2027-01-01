@@ -115,10 +115,15 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 }
 
 /* case study: the long write-up behind a project card */
-.case-open { align-self: flex-start; margin-top: 14px; padding: 8px 14px; border: 1px dashed var(--gold); border-radius: 999px; background: transparent; color: inherit; font: 500 .82rem var(--font-mono); cursor: pointer; transition: background .25s ease, color .25s ease; }
-.case-open:hover, .case-open:focus-visible { background: var(--gold); color: var(--felt); }
+.case-open, .details-open { align-self: flex-start; margin-top: 14px; padding: 8px 14px; border: 1px dashed var(--gold); border-radius: 999px; background: transparent; color: inherit; font: 500 .82rem var(--font-mono); cursor: pointer; transition: background .25s ease, color .25s ease; }
+.case-open:hover, .case-open:focus-visible, .details-open:hover, .details-open:focus-visible { background: var(--gold); color: var(--felt); }
+.deck-card .case-open, .deck-card .details-open { border-color: currentColor; }
 .case-dialog { width: min(880px, calc(100vw - 32px)); }
-.case-dialog .deck-header .card-eyebrow { margin: 0 0 6px; }
+.case-dialog .deck-header .card-eyebrow, .details-dialog .deck-header .card-eyebrow { margin: 0 0 6px; }
+.details-dialog { width: min(1040px, calc(100vw - 32px)); }
+.details-body { max-width: 78ch; margin: 24px auto 0; }
+.details-body .project-description { font-size: 1.1rem; }
+.details-body .project-detail { font-size: .98rem; line-height: 1.65; }
 .case-body { max-width: 72ch; margin: 0 auto; font-size: .98rem; line-height: 1.65; }
 .case-body h3 { margin: 34px 0 10px; font: 600 1.45rem/1.2 var(--font-serif); color: var(--gold); }
 .case-body h3:first-child { margin-top: 0; }
@@ -139,4 +144,4 @@ html:has(.deck-dialog[open]) { overflow: hidden; }
 .case-footer { display: flex; align-items: center; gap: 12px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rail); }
 .case-link { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); }
 .case-link .social-icon { width: 18px; height: 18px; }
-@media (prefers-reduced-motion: reduce) { .case-open { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .case-open, .details-open { transition: none; } }

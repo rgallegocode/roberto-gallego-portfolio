@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { rankOf, techDemand } from '../lib'
 import type { Project, UiStrings } from '../lib'
-import { SocialIcon, SuitIcon } from './SuitIcon'
+import { DetailsButton, ProjectLink } from './Cards'
+import { SuitIcon } from './SuitIcon'
 import { CaseStudyButton } from './CaseStudy'
 
 // the rest stay behind "more" so a long stack never pushes the cards out of view
@@ -117,10 +118,11 @@ function DeckCard({ project, rank, githubLabel, labels }: { project: Project; ra
       <p className="card-eyebrow">{project.eyebrow}</p>
       <h3>{project.name}</h3>
       <p className="project-description">{project.description}</p>
+      <DetailsButton project={project} githubLabel={githubLabel} labels={labels} />
       <CaseStudyButton project={project} labels={labels} />
       <div className="project-bottom">
         <ul className="stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
-        {project.href && <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${githubLabel}: ${project.name}`} title={githubLabel}><SocialIcon kind="github" /></a>}
+        <ProjectLink project={project} githubLabel={githubLabel} labels={labels} />
       </div>
     </li>
   )

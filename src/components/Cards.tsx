@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { assetPath, rankOf } from '../lib'
 import type { Project, Suit, UiStrings } from '../lib'
-import { CaseStudyButton } from './CaseStudy'
+import { CaseStudyButton, ProjectDialog } from './CaseStudy'
 import { SocialIcon, SuitIcon } from './SuitIcon'
 
 const rankLabels = ['A', 'K', 'Q', 'J']
@@ -36,6 +36,42 @@ function ProjectGallery({ images }: { images: Project['images'] }) {
   )
 }
 
+export function ProjectLink({ project, githubLabel, labels }: { project: Project; githubLabel: string; labels: UiStrings }) {
+  if (!project.href) return null
+  const isRepo = project.href.startsWith('https://github.com/')
+  const label = isRepo ? githubLabel : labels.openDemo
+  return (
+    <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${label}: ${project.name}`} title={label}>
+      {isRepo ? <SocialIcon kind="github" /> : <span aria-hidden="true">↗</span>}
+    </a>
+  )
+}
+
+/** Opens the full card from the deck: screenshots and the long explanation. */
+export function DetailsButton({ project, githubLabel, labels }: { project: Project; githubLabel: string; labels: UiStrings }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button type="button" className="details-open" aria-haspopup="dialog" aria-label={`${labels.details}: ${project.name}`} onClick={() => setOpen(true)}>
+        {labels.details} <span aria-hidden="true">→</span>
+      </button>
+      {open && (
+        <ProjectDialog project={project} labels={labels} className="details-dialog" onClose={() => setOpen(false)}>
+          {project.images.length > 0 && <ProjectGallery images={project.images} />}
+          <div className="details-body">
+            <p className="project-description">{project.description}</p>
+            <p className="project-detail">{project.detail}</p>
+            <div className="project-bottom">
+              <ul className="stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ProjectLink project={project} githubLabel={githubLabel} labels={labels} />
+            </div>
+          </div>
+        </ProjectDialog>
+      )}
+    </>
+  )
+}
+
 export function ProjectCard({ project, index, label, labels }: { project: Project; index: number; label: string; labels: UiStrings }) {
   const featured = project.images.length > 0
   return (
@@ -52,7 +88,7 @@ export function ProjectCard({ project, index, label, labels }: { project: Projec
         <CaseStudyButton project={project} labels={labels} />
         <div className="project-bottom">
           <ul className="stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
-          {project.href && <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`${label}: ${project.name}`} title={label}><SocialIcon kind="github" /></a>}
+          <ProjectLink project={project} githubLabel={label} labels={labels} />
         </div>
       </div>
       {featured && <ProjectGallery images={project.images} />}

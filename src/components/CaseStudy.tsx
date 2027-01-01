@@ -52,6 +52,25 @@ export function CaseStudyButton({ project, labels }: { project: Project; labels:
 }
 
 function CaseStudyDialog({ project, labels, onClose }: { project: Project; labels: UiStrings; onClose: () => void }) {
+  return (
+    <ProjectDialog project={project} labels={labels} onClose={onClose}>
+      <article className="case-body">
+        {project.caseStudy!.map((block, i) => <Block key={i} block={block} label={project.name} />)}
+        <p className="case-footer">
+          <SuitIcon suit={project.suit} className="project-suit" />
+          {project.href && (
+            <a className="case-link" href={project.href} target="_blank" rel="noreferrer">
+              <SocialIcon kind="github" /> {labels.openSource}
+            </a>
+          )}
+        </p>
+      </article>
+    </ProjectDialog>
+  )
+}
+
+/** A project's own dialog, which can open on top of the deck. */
+export function ProjectDialog({ project, labels, onClose, className = 'case-dialog', children }: { project: Project; labels: UiStrings; onClose: () => void; className?: string; children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = `case-${(project.href ?? project.name).replace(/\W+/g, '-')}`
 
@@ -63,7 +82,7 @@ function CaseStudyDialog({ project, labels, onClose }: { project: Project; label
   return (
     <dialog
       ref={dialogRef}
-      className={`deck-dialog case-dialog suit-${project.suit}`}
+      className={`deck-dialog ${className} suit-${project.suit}`}
       aria-labelledby={titleId}
       onClose={(event) => { event.stopPropagation(); onClose() }}
       onClick={(event) => {
@@ -81,19 +100,7 @@ function CaseStudyDialog({ project, labels, onClose }: { project: Project; label
             <span aria-hidden="true">×</span>
           </button>
         </header>
-        <div className="deck-scroll">
-          <article className="case-body">
-            {project.caseStudy!.map((block, i) => <Block key={i} block={block} label={project.name} />)}
-            <p className="case-footer">
-              <SuitIcon suit={project.suit} className="project-suit" />
-              {project.href && (
-                <a className="case-link" href={project.href} target="_blank" rel="noreferrer">
-                  <SocialIcon kind="github" /> {labels.openSource}
-                </a>
-              )}
-            </p>
-          </article>
-        </div>
+        <div className="deck-scroll">{children}</div>
       </div>
     </dialog>
   )

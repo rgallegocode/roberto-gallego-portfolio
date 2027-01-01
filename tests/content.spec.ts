@@ -40,6 +40,7 @@ for (const language of languages) {
         await expect(card.locator('.project-description')).toHaveText(project.description)
         await expect(card.locator('.stack li')).toHaveText(project.stack)
         await expectLink(card.locator('a.project-link'), project.href)
+        if (project.href) await expect(card.locator('a.project-link')).toHaveAttribute('title', project.href.startsWith('https://github.com/') ? /GitHub/ : /demo/)
       }
     })
 
