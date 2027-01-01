@@ -17,17 +17,20 @@
   "Daml",
   "OCR",
   "smolagents",
+  "React",
+  "Vitest",
   "Cloudflare Workers",
   "Google Sheets API",
   "Grafana",
   "IndexedDB",
   "LangChain",
+  "Node.js",
   "OAuth 2.0",
   "PostGIS",
   "Prometheus",
   "Pydantic",
-  "React",
   "React Native",
-  "Testcontainers",
-  "Vitest"
+  "Socket.IO",
+  "SQLite",
+  "Testcontainers"
 ]

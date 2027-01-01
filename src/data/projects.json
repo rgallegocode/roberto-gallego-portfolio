@@ -400,6 +400,40 @@
       "caseStudy": null
     },
     {
+      "name": "El Joseo",
+      "suit": "spades",
+      "kind": "project",
+      "eyebrow": "Online multiplayer game · Real time",
+      "description": "An online board game about settling an island, for 3 to 6 players on phone, tablet or computer, with nothing to install. The game never deals your resources or reminds you, so if you miss what the dice gave you, you lose it.",
+      "detail": "A deterministic rules engine, separate from the server and the interface. The server stores the seed and every action, so it can rebuild a game after a restart, and sends each player only what they are allowed to see. 331 engine and server tests, including full games between bots, plus Playwright tests with six phones at once. The repository is private for now.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Socket.IO",
+        "SQLite",
+        "Docker",
+        "Vitest",
+        "Playwright"
+      ],
+      "href": null,
+      "images": [
+        {
+          "src": "projects/el-joseo/sea.jpg",
+          "alt": "Sea scenario on a computer, with a main island, smaller islands, the game log, the bank and the player's hand"
+        },
+        {
+          "src": "projects/el-joseo/knights.jpg",
+          "alt": "Dice landing on the board in the expansion where a barbarian fleet approaches the island"
+        },
+        {
+          "src": "projects/el-joseo/phones.jpg",
+          "alt": "Three phone screens: a player collecting resources, the lock after a wrong pick and a trade offer"
+        }
+      ],
+      "caseStudy": null
+    },
+    {
       "name": "Intelligent Game Validation",
       "suit": "spades",
       "kind": "project",
@@ -874,6 +908,40 @@
         {
           "src": "projects/ducado/light-projection.webp",
           "alt": "Pantalla de inversiones con la proyección a 30 años según la aportación mensual y la rentabilidad anual"
+        }
+      ],
+      "caseStudy": null
+    },
+    {
+      "name": "El Joseo",
+      "suit": "spades",
+      "kind": "project",
+      "eyebrow": "Juego multijugador online · Tiempo real",
+      "description": "Juego de mesa online de colonizar una isla, para 3 a 6 jugadores en móvil, tableta u ordenador, sin instalar nada. El juego no reparte ni avisa, así que si se te pasa lo que te dieron los dados, lo pierdes.",
+      "detail": "Motor de reglas determinista, separado del servidor y de la interfaz. El servidor guarda la semilla y cada acción, así que puede reconstruir una partida tras un reinicio, y envía a cada jugador solo lo que puede ver. 331 tests de motor y servidor, con partidas completas entre bots, y tests de Playwright con seis móviles a la vez. El repositorio es privado por ahora.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Socket.IO",
+        "SQLite",
+        "Docker",
+        "Vitest",
+        "Playwright"
+      ],
+      "href": null,
+      "images": [
+        {
+          "src": "projects/el-joseo/sea.jpg",
+          "alt": "Escenario de mar en el ordenador, con la isla principal, islotes, el registro de la partida, el banco y la mano"
+        },
+        {
+          "src": "projects/el-joseo/knights.jpg",
+          "alt": "Los dados caen sobre el tablero en la expansión en la que una flota bárbara se acerca a la isla"
+        },
+        {
+          "src": "projects/el-joseo/phones.jpg",
+          "alt": "Tres pantallas de móvil: un jugador recogiendo recursos, el bloqueo tras coger una carta que no toca y una oferta de comercio"
         }
       ],
       "caseStudy": null
